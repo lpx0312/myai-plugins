@@ -87,10 +87,10 @@ runc 自动安装脚本 - 支持多种 runc 版本和架构
   -n, --network <网络>      网络类型 (in, out) [默认: 自动检测]
   -u, --url <URL>           直接指定 runc 下载 URL (优先级最高)
   -t, --token <TOKEN>       GitHub Token (用于访问 GitHub API)
-  -p, --proxy <PROXY>       HTTP 代理 (例如: http://192.168.0.4:7890)
+  -p, --proxy <PROXY>       HTTP 代理 (例如: http://192.0.2.4:7890)
   -d, --dir <目录>          安装目录 [默认: /usr/local]
   --download-dir <目录>     下载目录 [默认: /tmp]
-  -i, --intranet-base <URL> 内网基础 URL [默认: http://192.168.0.180:8082/soft/runtime/runc]
+  -i, --intranet-base <URL> 内网基础 URL [默认: http://192.0.2.180:8082/soft/runtime/runc]
   -e, --internet-base <URL> 外网基础 URL [默认: https://github.com/opencontainers/runc/releases/download]
   --keep-package            保留安装包 (默认删除)
   --debug                   启用调试模式
@@ -107,7 +107,7 @@ runc 自动安装脚本 - 支持多种 runc 版本和架构
   $0 -v 1.2.2 -n in
 
   # 使用 GitHub Token 和代理安装
-  $0 -v 1.2.2 -t ghp_xxx -p http://192.168.0.4:7890
+  $0 -v 1.2.2 -t ghp_xxx -p http://192.0.2.4:7890
 
   # 使用自定义 URL 安装
   $0 -u https://github.com/opencontainers/runc/releases/download/v1.2.2/runc.amd64
@@ -367,7 +367,7 @@ detect_network() {
     if [ -f /etc/resolv.conf ]; then
         local dns_server
         dns_server=$(grep "nameserver" /etc/resolv.conf 2>/dev/null | awk '{print $2}' | head -1)
-        if [[ "$dns_server" == *"192.168.0.180"* ]]; then
+        if [[ "$dns_server" == *"192.0.2.180"* ]]; then
             NETWORK_TYPE="in"
             log_info "检测到内网环境 (DNS: $dns_server)"
             return
@@ -375,7 +375,7 @@ detect_network() {
     fi
 
     # 方法 2: 测试内网网关连通性
-    if ping -c 1 192.168.0.1 &>/dev/null 2>&1; then
+    if ping -c 1 192.0.2.1 &>/dev/null 2>&1; then
         NETWORK_TYPE="in"
         log_info "检测到内网环境 (网关可达)"
         return
@@ -435,7 +435,7 @@ build_runc_url() {
 
     if [ "$NETWORK_TYPE" = "in" ]; then
         # 内网环境：直接构建 URL（版本号需要 v 前缀）
-        RUNC_FILE_URL="${INTRANET_BASE:-http://192.168.0.180:8082/soft/runtime/runc}/v${RUNC_VERSION}/${RUNC_FILE}"
+        RUNC_FILE_URL="${INTRANET_BASE:-http://192.0.2.180:8082/soft/runtime/runc}/v${RUNC_VERSION}/${RUNC_FILE}"
         log_info "使用内网镜像构建下载 URL"
     else
         # 外网镜像基础 URL

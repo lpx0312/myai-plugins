@@ -72,7 +72,7 @@ spec:
   stages {
     stage('拉取代码') {
       steps {
-        git(url: 'http://10.18.134.21:32080/Dragon/masa-system.git', credentialsId: 'gitlab-afc', branch: '$BRANCH_NAME', changelog: true, poll: false)
+        git(url: 'http://192.0.2.21:32080/Dragon/masa-system.git', credentialsId: 'gitlab-afc', branch: '$BRANCH_NAME', changelog: true, poll: false)
       }
     }
 
@@ -86,7 +86,7 @@ spec:
       steps {
         checkout([$class: 'GitSCM',
           branches: [[name: '$BRANCH_NAME']],
-          userRemoteConfigs: [[credentialsId: 'gitlab-afc', url: 'http://10.18.134.21:32080/devops/tking-config.git']],
+          userRemoteConfigs: [[credentialsId: 'gitlab-afc', url: 'http://192.0.2.21:32080/devops/tking-config.git']],
           extensions: [[$class: 'RelativeTargetDirectory', relativeTargetDir: 'config_repo']]
         ])
         // 只拷 Dockerfile 到当前目录（podman build context 在 .）；deploy.yaml 留在 config_repo 由部署阶段直接读

@@ -9,14 +9,14 @@ description: 自动生成 GitHub Release 下载脚本和统一入口脚本。当
 > ```powershell
 > $env:MIRROR_LOCAL_ROOT = "Z:\"
 > $env:GITHUB_TOKEN = "ghp_xxxx"
-> $env:HTTPS_PROXY = "http://192.168.0.225:7897"
+> $env:HTTPS_PROXY = "http://192.0.2.225:7897"
 > ```
 >
 > **Linux/macOS:**
 > ```bash
 > export MIRROR_LOCAL_ROOT="/mirrors"
 > export GITHUB_TOKEN="ghp_xxxx"
-> export HTTPS_PROXY="http://192.168.0.225:7897"
+> export HTTPS_PROXY="http://192.0.2.225:7897"
 > ```
 >
 > 永久生效：添加到 `~/.bashrc`、`~/.zshrc` 或系统环境变量。

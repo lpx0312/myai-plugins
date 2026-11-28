@@ -17,7 +17,7 @@ description: GlusterFS 只读巡检（heketi + Kubernetes 场景）。检查集�
 
 | 要素 | 要求 | 例子 |
 |---|---|---|
-| 目标 | 用户**明确点名**了主机或集群 | 「巡检 10.10.0.11-13」「用 `~/.kube/xxx` 查这个集群」 |
+| 目标 | 用户**明确点名**了主机或集群 | 「巡检 192.0.2.11-13」「用 `~/.kube/xxx` 查这个集群」 |
 | 范围 | 是**只读巡检** | 「巡检」「健康检查」「查一下」 |
 
 缺任意一条 → **runbook 模式**：只输出命令清单和回填表，**一条连接都不建**。
@@ -117,7 +117,7 @@ Get-Content -Raw scripts/gluster-check.sh | ssh <opts> root@<host> "tr -d '\r' |
 不出 XML、不落盘：
 
 ```bash
-python scripts/gluster-health.py --nodes 10.10.0.11,10.10.0.12,10.10.0.13
+python scripts/gluster-health.py --nodes 192.0.2.11,192.0.2.12,192.0.2.13
 python scripts/gluster-health.py --nodes ... --verbose          # 附每块砖的挂载源 + 实际执行的命令
 python scripts/gluster-health.py --nodes ... --kubeconfig ~/.kube/config   # 附查 L3（SC/PVC/PV/事件）
 ```
@@ -158,7 +158,7 @@ python scripts/gluster-health.py --nodes ... --kubeconfig ~/.kube/config   # 附
 四段式，缺一不可：
 
 ```
-【L1-05】vol_xxx 的 brick 10.10.0.13 离线
+【L1-05】vol_xxx 的 brick 192.0.2.13 离线
 - 判定依据：<执行的命令> → <输出里的关键行>
 - 影响：该卷副本数从 3 降为 2，再坏一台即不可写；heal 无法完成
 - 修复路径：references/remediation/03-brick离线恢复.md（人工执行，需维护窗口）

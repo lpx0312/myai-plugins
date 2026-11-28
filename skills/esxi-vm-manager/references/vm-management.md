@@ -16,7 +16,7 @@
 ## 1. 开启虚拟机
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/power-on-vm.sh | sh -s -- "{用户输入的VM完整名称}"**
 **timeout: 1000000**
 
@@ -25,7 +25,7 @@
 ## 2. 关闭虚拟机
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/power-off-vm.sh | sh -s -- "{用户输入的VM完整名称}"**
 **timeout: 1000000**
 
@@ -34,7 +34,7 @@
 ## 3. 列出所有虚拟机
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/list-all-vms.sh | sh**
 **timeout: 1000000**
 
@@ -45,7 +45,7 @@
 ## 4. 设置虚拟机 CPU 和内存
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/set-vm-resources.sh | sh -s -- "{用户输入的VM完整名称}" "{CPU核心数}" "{内存大小(GB)}"**
 **timeout: 1000000**
 

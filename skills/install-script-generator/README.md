@@ -142,7 +142,7 @@ curl -sSL ${IN_SH_URL} | sudo bash -s -- -v {version} -n out -t ${GITHUB_TOKEN} 
 
 | 服务器 | 地址 |
 |--------|------|
-| 内网文件服务器 | `http://192.168.0.180:8082` |
+| 内网文件服务器 | `http://192.0.2.180:8082` |
 | 内网镜像根目录 | `/path/to/mirror` |
 
 ## 使用方法
@@ -159,16 +159,16 @@ curl -sSL ${IN_SH_URL} | sudo bash -s -- -v {version} -n out -t ${GITHUB_TOKEN} 
 
 ```bash
 # 安装 Node.js
-curl -sSL http://192.168.0.180:8082/scripts/language/node/install_node.sh | sudo bash -s -- -v 20.11.0 -n in
+curl -sSL http://192.0.2.180:8082/scripts/language/node/install_node.sh | sudo bash -s -- -v 20.11.0 -n in
 
 # 安装 nerdctl
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n in
 
 # 安装 runc
-curl -sSL http://192.168.0.180:8082/scripts/runtime/runc/install_runc.sh | sudo bash -s -- -v 1.1.12 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/runc/install_runc.sh | sudo bash -s -- -v 1.1.12 -n in
 
 # 安装 Helm
-curl -sSL http://192.168.0.180:8082/scripts/runtime/helm/install_helm.sh | sudo bash -s -- -v 3.14.0 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/helm/install_helm.sh | sudo bash -s -- -v 3.14.0 -n in
 ```
 
 ## 脚本输出位置规范

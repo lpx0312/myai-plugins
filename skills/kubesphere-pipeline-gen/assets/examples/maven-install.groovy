@@ -67,7 +67,7 @@ spec:
   stages {
     stage('拉取代码') {
       steps {
-        git(url: 'http://10.18.134.21:32080/Dragon/afc-fico-service.git', credentialsId: 'gitlab-afc', branch: '$BRANCH_NAME', changelog: true, poll: false)
+        git(url: 'http://192.0.2.21:32080/Dragon/afc-fico-service.git', credentialsId: 'gitlab-afc', branch: '$BRANCH_NAME', changelog: true, poll: false)
       }
     }
 

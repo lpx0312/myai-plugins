@@ -23,7 +23,7 @@ sources:
 
 `install_nerdctl.sh` 是一个自动化的 nerdctl 安装脚本，完全参考 Node.js 安装脚本设计，支持多种 nerdctl 版本和架构，能够从内网镜像或 GitHub 下载并安装 nerdctl 容器管理工具。
 
-**脚本地址：** `http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh`
+**脚本地址：** `http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh`
 
 ---
 
@@ -217,31 +217,31 @@ sudo ./install_nerdctl.sh -v 2.2.1 --debug
 
 ```bash
 # 安装 nerdctl 2.2.1（自动检测架构和网络）
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1
 
 # 安装 nerdctl 2.2.1（arm64 架构）
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -a arm64
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -a arm64
 
 # 指定内网环境安装（跳过网络检测）
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n in
 
 # 指定外网环境安装（跳过网络检测）
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n out
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n out
 
 # 安装到指定目录
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -d /opt/nerdctl
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -d /opt/nerdctl
 
 # 使用自定义 URL 安装
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -u https://github.com/containerd/nerdctl/releases/download/v2.2.1/nerdctl-2.2.1-linux-amd64.tar.gz
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -u https://github.com/containerd/nerdctl/releases/download/v2.2.1/nerdctl-2.2.1-linux-amd64.tar.gz
 
 # 保留安装包
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 --keep-package
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 --keep-package
 
 # 指定下载目录
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 --download-dir /data/tmp
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 --download-dir /data/tmp
 
 # 启用调试模式
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 --debug
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 --debug
 ```
 
 ---
@@ -252,23 +252,23 @@ curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh |
 
 ```bash
 # nerdctl 2.2.1 (最新稳定版)
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n in
 
 # nerdctl 2.0.0
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.0.0 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.0.0 -n in
 
 # nerdctl 1.7.7
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 1.7.7 -n in
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 1.7.7 -n in
 ```
 
 ### 外网环境常用命令
 
 ```bash
 # 从 GitHub 下载
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n out
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n out
 
 # 或直接使用 -g 等效于 -n out
-curl -sSL http://192.168.0.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n out
+curl -sSL http://192.0.2.180:8082/scripts/runtime/nerdctl/install_nerdctl.sh | sudo bash -s -- -v 2.2.1 -n out
 ```
 
 ### 安装后操作
@@ -321,14 +321,14 @@ nerdctl logs nginx
 脚本会按以下顺序检测网络环境：
 
 1. **用户指定网络类型** - 如果使用 `-n` 参数指定，跳过自动检测
-2. **DNS 配置检测** - 检查 `/etc/resolv.conf` 中是否包含 `192.168.0.180`
-3. **网关连通性检测** - ping `192.168.0.1`
+2. **DNS 配置检测** - 检查 `/etc/resolv.conf` 中是否包含 `192.0.2.180`
+3. **网关连通性检测** - ping `192.0.2.1`
 4. **环境变量检测** - 检查 `$INTRANET_MIRROR` 环境变量
 5. **镜像连通性检测** - 尝试连接 `http://mirrors.lpx.com/test`
 6. **IP 地址检测** - 检查网卡 IP 是否包含 `192.168.0.`
 
 根据检测结果：
-- **内网** → 使用 `http://192.168.0.180:8082/soft/runtime/nerdctl/`
+- **内网** → 使用 `http://192.0.2.180:8082/soft/runtime/nerdctl/`
 - **外网** → 使用 `https://github.com/containerd/nerdctl/releases/download/`
 
 ---
@@ -419,8 +419,8 @@ sudo apt install -y wget curl
 **解决方案：**
 ```bash
 # 检查网络连通性
-ping 192.168.0.180
-curl -I http://192.168.0.180:8082/soft/runtime/nerdctl/
+ping 192.0.2.180
+curl -I http://192.0.2.180:8082/soft/runtime/nerdctl/
 
 # 手动指定网络类型
 sudo ./install_nerdctl.sh -v 2.2.1 -n in
@@ -451,8 +451,8 @@ sudo ./install_nerdctl.sh -v 2      # 错误
 sudo ./install_nerdctl.sh -v 2.2.1 --debug
 
 # 检查网络连通性
-ping 192.168.0.180
-curl -I http://192.168.0.180:8082/soft/runtime/nerdctl/
+ping 192.0.2.180
+curl -I http://192.0.2.180:8082/soft/runtime/nerdctl/
 
 # 检查软连接
 ls -la /usr/local/nerdctl
@@ -533,7 +533,7 @@ source ~/.bashrc
 
 ```bash
 # 1. 在有网络的机器上下载
-wget http://192.168.0.180:8082/soft/runtime/nerdctl/v2.2.1/nerdctl-2.2.1-linux-amd64.tar.gz
+wget http://192.0.2.180:8082/soft/runtime/nerdctl/v2.2.1/nerdctl-2.2.1-linux-amd64.tar.gz
 
 # 2. 传输到目标机器
 

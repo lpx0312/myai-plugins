@@ -13,8 +13,8 @@ import json
 
 # ESXI server list
 ESXI_SERVERS = [
-    "192.168.0.3",
-    "192.168.0.200",
+    "192.0.2.3",
+    "192.0.2.200",
 ]
 
 

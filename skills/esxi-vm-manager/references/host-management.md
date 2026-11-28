@@ -15,7 +15,7 @@
 ## 1. 开启维护模式
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: esxcli system maintenanceMode set --enable true**
 **timeout: 1000000**
 
@@ -24,7 +24,7 @@
 ## 2. 关闭维护模式
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: esxcli system maintenanceMode set --enable false**
 **timeout: 1000000**
 
@@ -33,7 +33,7 @@
 ## 3. 关闭 ESXi 主机
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/power-off-esxi.sh | sh**
 **timeout: 1000000**
 
@@ -52,20 +52,20 @@ args: esxi200
 ### 步骤 2：等待主机启动（最多 300 秒）
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
-**command: for i in {1..10}; do ping -c 1 192.168.0.200 && break || sleep 30; done**
+**server: 192.0.2.200**
+**command: for i in {1..10}; do ping -c 1 192.0.2.200 && break || sleep 30; done**
 **timeout: 1000000**
 
 ### 步骤 3：等待 30 秒确保系统完全启动
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: sleep 30**
 **timeout: 1000000**
 
 ### 步骤 4：退出维护模式
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: esxcli system maintenanceMode set --enable false**
 **timeout: 1000000**

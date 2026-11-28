@@ -39,7 +39,7 @@ CASES = [
 ]
 
 # ssh 首次连接时混进 stdout 的那一行；2026-10-21 线上误报就是它造成的
-SSH_NOISE = ("Warning: Permanently added '10.10.0.13' (ECDSA) "
+SSH_NOISE = ("Warning: Permanently added '192.0.2.13' (ECDSA) "
              "to the list of known hosts.")
 
 

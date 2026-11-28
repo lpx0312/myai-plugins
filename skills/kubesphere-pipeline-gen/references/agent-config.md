@@ -165,7 +165,7 @@ Tking UAT 环境的标准 settings.xml（含真实 Nexus 凭据）：
       <id>AFC-DRAGON-MAVEN</id>
       <mirrorOf>*</mirrorOf>
       <name>AFC-DRAGON-MAVEN</name>
-      <url>http://10.18.134.7:33005/repository/AFC-DRAGON-MAVEN/</url>
+      <url>http://192.0.2.7:33005/repository/AFC-DRAGON-MAVEN/</url>
     </mirror>
   </mirrors>
 </settings>

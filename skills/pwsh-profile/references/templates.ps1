@@ -1,6 +1,6 @@
 #region 代理快速切换
 function set-proxy {
-    $PROXY_HOST = "192.168.0.225"
+    $PROXY_HOST = "192.0.2.225"
     $PROXY_PORT = "7897"
     $env:http_proxy  = "http://$PROXY_HOST`:$PROXY_PORT"
     $env:HTTP_PROXY  = "http://$PROXY_HOST`:$PROXY_PORT"
@@ -10,8 +10,8 @@ function set-proxy {
     $env:FTP_PROXY   = "http://$PROXY_HOST`:$PROXY_PORT"
     $env:all_proxy   = "socks5://$PROXY_HOST`:$PROXY_PORT"
     $env:ALL_PROXY   = "socks5://$PROXY_HOST`:$PROXY_PORT"
-    $env:no_proxy    = "localhost,192.168.0.0/22,127.0.0.1,::1"
-    $env:NO_PROXY    = "localhost,192.168.0.0/22,127.0.0.1,::1"
+    $env:no_proxy    = "localhost,192.0.2.0/22,127.0.0.1,::1"
+    $env:NO_PROXY    = "localhost,192.0.2.0/22,127.0.0.1,::1"
     Write-Host "代理已开启" -ForegroundColor Green
 }
 

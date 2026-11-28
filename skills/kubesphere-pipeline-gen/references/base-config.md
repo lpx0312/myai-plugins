@@ -53,10 +53,10 @@ GIT_CREDENTIALS_ID: gitlab-afc        # 代码库 + 配置库共用的 Jenkins �
 
 # --- 代码库 GitLab ---
 # GIT_REPO 每条 pipeline 不同，不放这里，逐个询问
-GITLAB_BASE: http://10.18.134.21:32080
+GITLAB_BASE: http://192.0.2.21:32080
 
 # --- 配置库（存放 Dockerfile / deploy.yaml）---
-CONFIG_GIT_REPO: http://10.18.134.21:32080/devops/tking-config.git
+CONFIG_GIT_REPO: http://192.0.2.21:32080/devops/tking-config.git
 
 # --- 镜像仓库 Harbor ---
 REGISTRY: dockerhub.kubekey.local

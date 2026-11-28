@@ -54,7 +54,7 @@ spec:
     nfs:                       # 节点需装 nfs-utils，否则 pod 卡 ContainerCreating
       enabled: true
       default: true            # <<< 两个存储类只能有一个 default
-      server: 192.168.0.180    # <<< NFS 服务端
+      server: 192.0.2.180    # <<< NFS 服务端
       path: /volume1/ESXI/kk2
   dns:
     coredns:

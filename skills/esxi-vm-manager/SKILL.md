@@ -29,8 +29,8 @@ description: Use when managing ESXi hosts - enabling/disabling maintenance mode,
 
 | 主机名 | IP地址 |
 |--------|--------|
-| esxi200 | 192.168.0.200 |
-| esxi3 | 192.168.0.3 |
+| esxi200 | 192.0.2.200 |
+| esxi3 | 192.0.2.3 |
 
 ## 功能模块
 

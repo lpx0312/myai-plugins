@@ -119,7 +119,7 @@ subjectAltName = @alt_names
 [alt_names]
 DNS.1 = example.com
 DNS.2 = *.example.com
-IP.1 = 192.168.1.100
+IP.1 = 192.0.2.100
 IP.2 = 10.0.0.1
 EOF
 

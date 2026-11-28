@@ -16,7 +16,7 @@ description: 用 KubeKey v4 离线包在内网 Kylin/麒麟等机器上装 k8s �
 
 ## 1. 制品来源（内网 mirrors）
 
-文件服务器：`http://mirrors.lpx.com` = `http://192.168.0.180:8082` = 本机 `Z:` 盘，路径 `/soft/k8s/k8s_install/kubekey/`。
+文件服务器：`http://mirrors.lpx.com` = `http://192.0.2.180:8082` = 本机 `Z:` 盘，路径 `/soft/k8s/k8s_install/kubekey/`。
 
 ```
 offline/<k8s版本>/<场景: k8s|k8s-ks>/<架构: amd64|arm64|all>/kubekey-offline-<ver>-<场景>-<架构>-<源:in|out>.tar.gz
@@ -30,10 +30,10 @@ configs/<k8s版本>-<安装方式>/ { config.yaml, inventory.yaml, harbor-config
 
 ```bash
 cd /root
-wget http://192.168.0.180:8082/soft/k8s/k8s_install/kubekey/offline/v1.31.14/k8s/amd64/kubekey-offline-v1.31.14-k8s-amd64-in.tar.gz
+wget http://192.0.2.180:8082/soft/k8s/k8s_install/kubekey/offline/v1.31.14/k8s/amd64/kubekey-offline-v1.31.14-k8s-amd64-in.tar.gz
 mkdir kubekey && tar -xf kubekey-offline-*.tar.gz -C kubekey && cd kubekey
 # 取该安装方式的配置模板，按环境改 IP / 密码 / 存储类 / 仓库地址
-wget http://192.168.0.180:8082/soft/k8s/k8s_install/kubekey/configs/v1.31.14-单master-外部Harbor/{config.yaml,inventory.yaml}
+wget http://192.0.2.180:8082/soft/k8s/k8s_install/kubekey/configs/v1.31.14-单master-外部Harbor/{config.yaml,inventory.yaml}
 tar -xf tools/amd64/kubekey-v4.0.5-portfix-linux-amd64.tar.gz -C .
 ./kk create cluster -a kubekey-artifact.tgz -i inventory.yaml -c config.yaml
 ```

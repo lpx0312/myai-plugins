@@ -30,7 +30,7 @@ description: 文件服务器地址映射。触发场景：用户提到本地路�
 
 | 本地路径 | 内网域名 | 内网IP | 外网域名 |
 |---------|---------|--------|---------|
-| `${MIRROR_LOCAL_ROOT}` | `http://mirrors.lpx.com` | `http://192.168.0.180:8082` | `https://mirrors.sktill.top:7000` |
+| `${MIRROR_LOCAL_ROOT}` | `http://mirrors.lpx.com` | `http://192.0.2.180:8082` | `https://mirrors.sktill.top:7000` |
 
 **转换规则：** 直接替换前缀，路径分隔符 `\` ↔ `/`
 
@@ -38,7 +38,7 @@ description: 文件服务器地址映射。触发场景：用户提到本地路�
 ```
 $MIRROR_LOCAL_ROOT\soft\JDK\jdk.tar.gz
   → http://mirrors.lpx.com/soft/JDK/jdk.tar.gz
-  → http://192.168.0.180:8082/soft/JDK/jdk.tar.gz
+  → http://192.0.2.180:8082/soft/JDK/jdk.tar.gz
   → https://mirrors.sktill.top:7000/soft/JDK/jdk.tar.gz
 ```
 
@@ -66,7 +66,7 @@ mcp__everything-search__search
 ```
 本地路径: $MIRROR_LOCAL_ROOT\xxx
 内网域名: http://mirrors.lpx.com/xxx
-内网IP:   http://192.168.0.180:8082/xxx
+内网IP:   http://192.0.2.180:8082/xxx
 外网地址: https://mirrors.sktill.top:7000/xxx
 ```
 

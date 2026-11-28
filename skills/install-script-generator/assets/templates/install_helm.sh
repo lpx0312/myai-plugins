@@ -116,11 +116,11 @@ Helm 自动安装脚本 - 支持多种 Helm 版本和架构
   -v, --version <版本>      Helm 版本 (例如: 3.12.3, 3.10.0, 3.9.0)
   -a, --arch <架构>         系统架构 (x64, arm64) [默认: 自动检测]
   -n, --network <网络>      网络类型 (in, out) [默认: 自动检测]
-  -i, --intranet-base <URL> 内网基础 URL [默认: http://192.168.0.180:8082/soft/k8s/helm]
+  -i, --intranet-base <URL> 内网基础 URL [默认: http://192.0.2.180:8082/soft/k8s/helm]
   -e, --internet-base <URL> 外网基础 URL [默认: https://get.helm.sh]
   -u, --url <URL>           直接指定 Helm 下载 URL (优先级最高)
   -d, --dir <目录>          安装目录 [默认: /usr/local]
-  -p, --proxy <PROXY>       HTTP 代理 (例如: http://192.168.0.4:7890)
+  -p, --proxy <PROXY>       HTTP 代理 (例如: http://192.0.2.4:7890)
   --download-dir <目录>     下载目录 [默认: /tmp]
   --keep-package            保留安装包 (默认删除)
   --debug                   启用调试模式
@@ -369,7 +369,7 @@ detect_network() {
     if [ -f /etc/resolv.conf ]; then
         local dns_server
         dns_server=$(grep "nameserver" /etc/resolv.conf 2>/dev/null | awk '{print $2}' | head -1)
-        if [[ "$dns_server" == *"192.168.0.180"* ]]; then
+        if [[ "$dns_server" == *"192.0.2.180"* ]]; then
             NETWORK_TYPE="in"
             log_info "检测到内网环境 (DNS: $dns_server)"
             return
@@ -377,7 +377,7 @@ detect_network() {
     fi
 
     # 方法 2: 测试内网网关连通性
-    if ping -c 1 192.168.0.1 &>/dev/null 2>&1; then
+    if ping -c 1 192.0.2.1 &>/dev/null 2>&1; then
         NETWORK_TYPE="in"
         log_info "检测到内网环境 (网关可达)"
         return
@@ -426,7 +426,7 @@ build_helm_url() {
     log_info "根据版本和架构构建下载 URL..."
 
     # 内网镜像基础 URL（如果未指定则使用默认值）
-    local intranet_base="${INTRANET_BASE:-http://192.168.0.180:8082/soft/k8s/helm}"
+    local intranet_base="${INTRANET_BASE:-http://192.0.2.180:8082/soft/k8s/helm}"
 
     # 外网镜像基础 URL（如果未指定则使用默认值）
     local internet_base="${INTERNET_BASE:-https://get.helm.sh}"
@@ -444,7 +444,7 @@ build_helm_url() {
 
     # 构建完整的下载 URL
     # 外网: https://get.helm.sh/helm-v{version}-linux-{arch}.tar.gz
-    # 内网: http://192.168.0.180:8082/soft/k8s/helm/v{version}/helm-v{version}-linux-{arch}.tar.gz
+    # 内网: http://192.0.2.180:8082/soft/k8s/helm/v{version}/helm-v{version}-linux-{arch}.tar.gz
     if [ "$NETWORK_TYPE" = "in" ]; then
         HELM_FILE_URL="${MIRROR_BASE}/v${HELM_VERSION}/helm-v${HELM_VERSION}-linux-${ARCH}.tar.gz"
     else

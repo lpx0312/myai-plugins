@@ -141,8 +141,8 @@ def main():
         print("       python check_ip.py --file <file_path>")
         print("")
         print("Examples:")
-        print("  python check_ip.py --ip 192.168.1.190")
-        print("  python check_ip.py --ips 192.168.1.190,192.168.1.191")
+        print("  python check_ip.py --ip 192.0.2.190")
+        print("  python check_ip.py --ips 192.0.2.190,192.0.2.191")
         sys.exit(1)
 
     # Check IPs

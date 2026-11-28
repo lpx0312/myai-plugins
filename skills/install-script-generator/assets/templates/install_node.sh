@@ -116,7 +116,7 @@ Node.js 自动安装脚本 - 支持多种 Node.js 版本和架构
   -i, --intranet-base <URL> 内网基础 URL
   -e, --internet-base <URL> 外网基础 URL
   -d, --dir <目录>          安装目录 [默认: /usr/local]
-  -p, --proxy <PROXY>       HTTP 代理 (例如: http://192.168.0.4:7890)
+  -p, --proxy <PROXY>       HTTP 代理 (例如: http://192.0.2.4:7890)
   --download-dir <目录>     下载目录 [默认: /tmp]
   --keep-package            保留安装包 (默认删除)
   --debug                   启用调试模式
@@ -358,7 +358,7 @@ detect_network() {
     if [ -f /etc/resolv.conf ]; then
         local dns_server
         dns_server=$(grep "nameserver" /etc/resolv.conf 2>/dev/null | awk '{print $2}' | head -1)
-        if [[ "$dns_server" == *"192.168.0.180"* ]]; then
+        if [[ "$dns_server" == *"192.0.2.180"* ]]; then
             NETWORK_TYPE="in"
             log_info "检测到内网环境 (DNS: $dns_server)"
             return
@@ -366,7 +366,7 @@ detect_network() {
     fi
 
     # 方法 2: 测试内网网关连通性
-    if ping -c 1 192.168.0.1 &>/dev/null 2>&1; then
+    if ping -c 1 192.0.2.1 &>/dev/null 2>&1; then
         NETWORK_TYPE="in"
         log_info "检测到内网环境 (网关可达)"
         return
@@ -415,7 +415,7 @@ build_node_url() {
     log_info "根据版本和架构构建下载 URL..."
 
     # 内网镜像基础 URL
-    local INTRANET_BASE="${INTRANET_BASE_URL:-http://192.168.0.180:8082/soft/node}"
+    local INTRANET_BASE="${INTRANET_BASE_URL:-http://192.0.2.180:8082/soft/node}"
 
     # 外网镜像基础 URL
     local INTERNET_BASE="${INTERNET_BASE_URL:-https://nodejs.org/dist}"

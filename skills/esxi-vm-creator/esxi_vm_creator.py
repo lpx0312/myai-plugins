@@ -22,19 +22,19 @@ except ImportError:
     from urllib import urlencode
 
 # Jenkins configuration
-JENKINS_URL = "http://192.168.0.11:8080"
+JENKINS_URL = "http://192.0.2.11:8080"
 USERNAME = "lipanxiang"
 
 # API Tokens
 TOKENS = {
-    "192.168.0.3": "11a53f38acf09e8d34b3ca4255bf3449b1",
-    "192.168.0.200": "",  # TODO: Add token
+    "192.0.2.3": "11a53f38acf09e8d34b3ca4255bf3449b1",
+    "192.0.2.200": "",  # TODO: Add token
 }
 
 # Job names
 JOBS = {
-    "192.168.0.3": "ESXI_clone_multi",
-    "192.168.0.200": "ESXI_clone_multi_200",
+    "192.0.2.3": "ESXI_clone_multi",
+    "192.0.2.200": "ESXI_clone_multi_200",
 }
 
 # Default timeouts
@@ -381,7 +381,7 @@ Usage:
   esxi_vm_creator.py --status --queue-url <URL>
 
 Required:
-  --esxi <IP>        ESXI server IP (192.168.0.3 | 192.168.0.200)
+  --esxi <IP>        ESXI server IP (192.0.2.3 | 192.0.2.200)
   --yaml <YAML>      YAML config content (string)
   --file <FILE>      YAML config file path
 
@@ -476,7 +476,7 @@ def main():
             print(json.dumps(output, indent=2))
             sys.exit(2)
 
-        esxi_ip = params["esxi_ip"] or "192.168.0.3"  # Default to ESXI-3
+        esxi_ip = params["esxi_ip"] or "192.0.2.3"  # Default to ESXI-3
         result = check_status_only(params["queue_url"], esxi_ip)
         print(json.dumps(result, indent=2))
         sys.exit(0 if result.get("success", True) else 1)

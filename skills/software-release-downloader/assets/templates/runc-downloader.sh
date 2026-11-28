@@ -41,7 +41,7 @@ show_help() {
   $SCRIPT_NAME -d /opt/runc                 # 下载到指定目录
   $SCRIPT_NAME -V                           # 下载并验证文件完整性
   $SCRIPT_NAME -n                           # 模拟运行，查看将下载的文件
-  $SCRIPT_NAME -p http://192.168.0.225:7897 # 使用代理下载
+  $SCRIPT_NAME -p http://192.0.2.225:7897 # 使用代理下载
   $SCRIPT_NAME -t ghp_xxxx -V               # 使用 Token 和代理下载并验证
 
 环境变量:

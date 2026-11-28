@@ -9,8 +9,8 @@
 判定口径与 references/thresholds.md 一致；设计取舍见 docs/adr/0012-人读版报告脚本.md。
 
 用法：
-    python scripts/gluster-health.py --nodes 10.10.0.11,10.10.0.12,10.10.0.13
-    python scripts/gluster-health.py --nodes ... --heketi-on 10.10.0.11
+    python scripts/gluster-health.py --nodes 192.0.2.11,192.0.2.12,192.0.2.13
+    python scripts/gluster-health.py --nodes ... --heketi-on 192.0.2.11
     python scripts/gluster-health.py --nodes ... --verbose   # 附每块砖明细 + 实际执行的命令
     python scripts/gluster-health.py --nodes ... --kubeconfig ~/.kube/config   # 附 L3（SC/PVC/PV/事件）
     python scripts/gluster-health.py --fixtures tests/fixtures   # 离线自测，不连任何主机
@@ -935,7 +935,7 @@ def row(cells):
 # ---------------------------------------------------------------- 主流程 ----
 
 USAGE = '''用法:
-  python gluster-health.py --nodes 10.10.0.11,10.10.0.12,10.10.0.13
+  python gluster-health.py --nodes 192.0.2.11,192.0.2.12,192.0.2.13
 选项:
   --nodes a,b,c    节点 IP，第一台为执行点（必填）
   --heketi-on IP   heketi 所在节点，默认第一台
@@ -996,7 +996,7 @@ def main(argv):
         return 2
 
     nodes = [x.strip() for x in (opts['nodes'] or
-                                 '10.10.0.11,10.10.0.12,10.10.0.13').split(',')
+                                 '192.0.2.11,192.0.2.12,192.0.2.13').split(',')
              if x.strip()]
     heketi_on = opts['heketi_on'] or nodes[0]
     r = Runner(timeout=opts['timeout'], fixtures=opts['fixtures'])

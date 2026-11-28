@@ -4,10 +4,10 @@ Hostname: gls02
 Uuid: 00000000-0000-0000-0002-000000000000
 State: Peer in Cluster (Connected)
 Other names:
-10.10.0.12
+192.0.2.12
 
 Hostname: gls-arbiter
 Uuid: 00000000-0000-0000-0003-000000000000
 State: Peer in Cluster (Connected)
 Other names:
-10.10.0.13
+192.0.2.13

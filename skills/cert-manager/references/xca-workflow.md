@@ -182,7 +182,7 @@ brew install --cask xca
    - 如果需要SAN，展开 "Subject Alternate Names" 添加：
      - DNS: `server.example.com`
      - DNS: `*.example.com`
-     - IP: `192.168.1.100`（服务器IP地址）
+     - IP: `192.0.2.100`（服务器IP地址）
      - IP: `10.0.0.1`（内网IP）
      - IP: `127.0.0.1`（本地回环地址，如果需要localhost访问）
    - **注意**：如果使用IP访问，必须在SAN中添加IP，不能依赖CN

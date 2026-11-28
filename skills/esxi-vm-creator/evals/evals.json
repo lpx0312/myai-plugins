@@ -13,7 +13,7 @@
     {
       "id": 2,
       "name": "specific-vm-request",
-      "prompt": "创建一个名为 test-app01 的虚拟机，内网 IP 用 10.0.1.200，外网 IP 用 192.168.1.200，规格 2核4G",
+      "prompt": "创建一个名为 test-app01 的虚拟机，内网 IP 用 192.0.2.200，外网 IP 用 192.0.2.200，规格 2核4G",
       "expected_output": "AI 应该触发 skill，检查 ESXI 连通性，检查 IP 冲突，然后创建虚拟机",
       "should_trigger": true,
       "files": []
@@ -30,7 +30,7 @@
       "id": 4,
       "name": "vm-with-shorthand-ip",
       "prompt": "开台虚拟机，IP 用 1.190，名字叫 web01",
-      "expected_output": "AI 应该触发 skill 并将 IP 简写 1.190 解析为 10.0.1.190 和 192.168.1.190",
+      "expected_output": "AI 应该触发 skill 并将 IP 简写 1.190 解析为 192.0.2.190 和 192.0.2.190",
       "should_trigger": true,
       "files": []
     },

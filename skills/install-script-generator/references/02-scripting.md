@@ -104,7 +104,7 @@ build_{tool}_url() {
 
     if [ "$network_type" = "in" ]; then
         # 内网：直接使用内网 URL
-        local intranet_base="${INTRANET_BASE:-http://192.168.0.180:8082/soft/...}"
+        local intranet_base="${INTRANET_BASE:-http://192.0.2.180:8082/soft/...}"
         local url_arch
         [ "$arch" = "x64" ] && url_arch="amd64" || url_arch="arm64"
         echo "${intranet_base}/v${version}/{tool}.${url_arch}"

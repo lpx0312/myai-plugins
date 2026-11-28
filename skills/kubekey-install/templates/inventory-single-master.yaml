@@ -10,20 +10,20 @@ spec:
     kk-master:
       connector:
         type: ssh
-        host: 192.168.1.50
+        host: 192.0.2.50
         port: 22
         user: root
         password: "<SSH_PASSWORD>"
-      internal_ipv4: 192.168.1.50
+      internal_ipv4: 192.0.2.50
     # ----- Worker 节点（多台就照抄，改主机名/IP）-----
     kk-work:
       connector:
         type: ssh
-        host: 192.168.1.51
+        host: 192.0.2.51
         port: 22
         user: root
         password: "<SSH_PASSWORD>"
-      internal_ipv4: 192.168.1.51
+      internal_ipv4: 192.0.2.51
   groups:
     k8s_cluster:            # 聚合组，kk 靠它找全部节点
       groups:

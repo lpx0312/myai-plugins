@@ -1,31 +1,31 @@
 [
     {
-      "name": "192.168.0.18",
-      "host": "192.168.0.18",
+      "name": "192.0.2.18",
+      "host": "192.0.2.18",
       "port": 22,
       "username": "lipanxiang",
       "privateKey": "C:\\Users\\lipanx\\.ssh\\id_rsa",
       "commandBlacklist": ["^rm .*", "^shutdown.*", "^reboot.*"]	
     },
     {
-      "name": "192.168.1.182",
-      "host": "192.168.1.182",
+      "name": "192.0.2.182",
+      "host": "192.0.2.182",
       "port": 22,
       "username": "root",
       "privateKey": "C:\\Users\\lipanx\\.ssh\\id_rsa",
       "commandBlacklist": ["^rm .*", "^shutdown.*", "^reboot.*"]	
     },
     {
-      "name": "192.168.0.3",
-      "host": "192.168.0.3",
+      "name": "192.0.2.3",
+      "host": "192.0.2.3",
       "port": 22,
       "username": "root",
       "privateKey": "C:\\Users\\lipanx\\.ssh\\id_rsa",
       "commandBlacklist": ["^rm .*", "^shutdown.*", "^reboot.*"]	
     },
     {
-      "name": "192.168.0.200",
-      "host": "192.168.0.200",
+      "name": "192.0.2.200",
+      "host": "192.0.2.200",
       "port": 22,
       "username": "root",
       "privateKey": "C:\\Users\\lipanx\\.ssh\\id_rsa",

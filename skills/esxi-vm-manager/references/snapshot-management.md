@@ -16,7 +16,7 @@
 ## 1. 创建快照
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/snapshot-create-vm.sh | sh -s -- "{用户输入的VM完整名称}"**
 **timeout: 1000000**
 
@@ -25,7 +25,7 @@
 ## 2. 删除快照
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/snapshot-del-vm.sh | sh -s -- "{用户输入的VM完整名称}"**
 **timeout: 1000000**
 
@@ -36,7 +36,7 @@
 还原虚拟机到**最近一个快照**（自动取最新快照，多快照场景同样适用）。还原过程：若 VM 运行中则先关机 → 还原到最新快照 → 自动开机。
 
 **工具: mcp__ssh-mcp-server__execute-command**
-**server: 192.168.0.200**
+**server: 192.0.2.200**
 **command: wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/snapshot-revert-vm.sh | sh -s -- "{用户输入的VM完整名称}"**
 **timeout: 1000000**
 
@@ -50,6 +50,6 @@
 
 **示例命令：**
 ```
-wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/snapshot-revert-vm.sh | sh -s -- "zk01-192.168.1.51"
+wget -qO- http://mirrors.lpx.com/scripts/esxi/scripts/snapshot-revert-vm.sh | sh -s -- "zk01-192.0.2.51"
 ```
-这会将虚拟机 "zk01-192.168.1.51" 还原到最近一个快照，并自动开机。
+这会将虚拟机 "zk01-192.0.2.51" 还原到最近一个快照，并自动开机。

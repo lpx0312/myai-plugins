@@ -5,7 +5,7 @@ description: 修改文件的时间戳（创建时间、修改时间、访问时�
 
 # 修改文件时间戳（Windows）
 
-把文件的创建时间（CreationTime）、修改时间（LastWriteTime）设置为用户指定的值。LastAccessTime 跟随修改时间一并设置。支持本地路径和 UNC 网络共享路径（如 `\\192.168.0.180\dsm_old`）。
+把文件的创建时间（CreationTime）、修改时间（LastWriteTime）设置为用户指定的值。LastAccessTime 跟随修改时间一并设置。支持本地路径和 UNC 网络共享路径（如 `\\192.0.2.180\dsm_old`）。
 
 ## 两种定位文件的方式
 
@@ -26,10 +26,10 @@ bundled 脚本 `scripts/set-file-time.ps1` 支持两种方式，优先用方式�
 
 ```bash
 # 方式一：完整路径
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill目录>/scripts/set-file-time.ps1" -FullPath '\\192.168.0.180\dsm_old\报表20260810.xlsx' -Created '2026-08-10 08:23:00' -Modified '2026-08-10 08:29:00'
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill目录>/scripts/set-file-time.ps1" -FullPath '\\192.0.2.180\dsm_old\报表20260810.xlsx' -Created '2026-08-10 08:23:00' -Modified '2026-08-10 08:29:00'
 
 # 方式二：根目录 + 通配符递归搜索
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill目录>/scripts/set-file-time.ps1" -Root '\\192.168.0.180\dsm_old' -Pattern '*20260810.xlsx' -Created '2026-08-10 08:23:00' -Modified '2026-08-10 08:29:00'
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill目录>/scripts/set-file-time.ps1" -Root '\\192.0.2.180\dsm_old' -Pattern '*20260810.xlsx' -Created '2026-08-10 08:23:00' -Modified '2026-08-10 08:29:00'
 ```
 
 3. 检查脚本输出确认结果：

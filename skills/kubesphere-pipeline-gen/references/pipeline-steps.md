@@ -19,7 +19,7 @@
 
 | 变量 | 来源 | 说明 |
 |------|------|------|
-| `{{GIT_REPO}}` | 询问用户 | Git 仓库地址，如 `http://10.18.134.21:32080/Dragon/xxx.git` |
+| `{{GIT_REPO}}` | 询问用户 | Git 仓库地址，如 `http://192.0.2.21:32080/Dragon/xxx.git` |
 | `{{GIT_CREDENTIALS_ID}}` | 全局配置 | Jenkins 凭据 ID，如 `gitlab-afc` |
 | `{{BRANCH_DEFAULT}}` | 询问用户 | 默认分支，如 `dev-xc` |
 
@@ -128,7 +128,7 @@ sh 'DIR=${JOB_BASE_NAME#base-}; DIR=${DIR%-xc}; cd "$DIR" && mvn clean install -
 
 | 变量 | 来源 | 说明 |
 |------|------|------|
-| `{{CONFIG_GIT_REPO}}` | 全局配置 | 配置库 Git 地址，如 `http://10.18.134.21:32080/devops/tking-config.git` |
+| `{{CONFIG_GIT_REPO}}` | 全局配置 | 配置库 Git 地址，如 `http://192.0.2.21:32080/devops/tking-config.git` |
 | `{{GIT_CREDENTIALS_ID}}` | 全局配置 | 配置库凭据 ID（通常与代码库相同） |
 | `{{SERVICE_CONFIG_PATH}}` | 询问用户 | 服务在配置库中的目录名，如 `masa-gateway` |
 
