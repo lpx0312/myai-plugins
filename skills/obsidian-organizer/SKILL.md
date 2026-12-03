@@ -1,6 +1,8 @@
 ---
 name: obsidian-organizer
-description: "Use when organizing notes, extracting tags, migrating old #tag format, optimizing metadata, or establishing note links. Coordinates with official obsidian-skills for vault operations and formatting. Enforces concise, zero-information-loss Chinese output."
+description: Use when organizing notes, extracting tags, migrating old 
+
+#tag format, optimizing metadata, or establishing note links. Coordinates with official obsidian-skills for vault operations and formatting.
 ---
 
 # Obsidian 笔记智能组织器
@@ -274,33 +276,10 @@ curl -sfo "原文件名.png" "https://example.com/path/image.png"
 
 ---
 
-## 输出精简（强制）
-
-来源：[bu-ketao](https://github.com/notoriouslab/bu-ketao) 中文冗余规则。原则：**信息零丢失，字数最少**。
-
-| 对象 | 处理 |
-|:-----|:-----|
-| 整理汇报 | 狠压：只留做了什么、结果、待确认项 |
-| 正文中 AI 补写/改写的段落 | 只压文风：合并重复，不删事实 |
-| 代码块、命令、报错、路径、frontmatter | 零改动 |
-| 用户原有事实句 | 不删，只合并同义重复 |
-| `## 总结`、`## 相关笔记` 等结构标题 | 保留，不算"总结印章" |
-
-**删**：客套（好的/让我来/希望有帮助）、填充（需要注意的是/简单来说/事实上）、甩责（可能需要根据实际情况）、空洞宣称（至关重要/具有重要意义）、无出处引用（研究表明）、同义重复（换句话说/也就是说）、总结印章（总而言之/简而言之）、复述问题、结尾推销（如果你需要我可以…）、白话重讲区块。
-
-**换**：`首先…其次…最后` → 直接分点；`由于…因此` → `A → B`；`不是 X，而是 Y` → 直接说 Y；四字成语堆砌 → 只留必要；被动 → 主动。
-
-**保**：数字、日期、专名、术语、代码、命令、路径、报错原文、条件与例外、出处。
-
-**自检**：数字/专名/条件/例外齐不齐？同一事实是否只剩一处？删的是否只是语气词？
-
----
-
 ## 执行检查清单
 
 整理笔记时：
 
-- [ ] **0. 全程遵循「输出精简」：汇报狠压，正文只压文风**
 - [ ] 1. 使用 `obsidian-cli search` 定位笔记
 - [ ] 2. 使用 `obsidian-cli read` 读取内容
 - [ ] 3. 分析文件名、标题、代码块提取关键词
@@ -315,7 +294,6 @@ curl -sfo "原文件名.png" "https://example.com/path/image.png"
 - [ ] **7.3 确认 wikilink 名称与实际文件名完全匹配**
 - [ ] 8. 添加参考资源（外部链接）
 - [ ] 9. 图片处理：稳定外链保留，仅在需要时本地化
-- [ ] **10. 精简自检：数字/专名/条件/例外齐全，代码块与命令未改动**
 
 ---
 
