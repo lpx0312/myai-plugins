@@ -136,11 +136,12 @@ obsidian search query="笔记关键词" limit=10
 
 | 脚本 | 用途 | 何时调用 |
 |---|---|---|
-| `scripts/categorize_note.py <文件>` | 分析内容，建议 tags / category（不改文件） | 流程第 4 步 |
-| `scripts/add_metadata.py <目录或文件>` | 批量补 frontmatter、迁移旧 `#标签` | 旧笔记批量整理 |
+| `scripts/categorize_note.py <文件>` | 推断 note_type，建议 tags / category（不改文件） | 流程第 4 步 |
+| `scripts/add_metadata.py <目录或文件>` | 批量补 frontmatter（含 note_type）、迁移旧 `#标签`、保留 sources 等已有字段 | 旧笔记批量整理 |
 | `scripts/update_timestamps.py <目录或文件>` | 批量更新 `updated` 字段 | 整理完成后 |
+| `scripts/note_rules.py` | 共享规则：note_type 关键词、category 映射 | 改推断规则只改这里 |
 
-脚本暂不处理 `note_type`，由 AI 判定后写入。
+note_type 按文件名优先、H1-H3 标题次之推断；推不出时 `add_metadata` 留空并在末尾列出，由 AI 手动补。
 
 ---
 

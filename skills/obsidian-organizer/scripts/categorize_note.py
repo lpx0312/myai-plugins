@@ -6,16 +6,25 @@
     python categorize_note.py <笔记文件>
 
 功能：
+    - 推断 note_type（文档类型）
     - 分析笔记内容关键词
     - 建议合适的分类
-    - 推荐相关标签（符合 SKILL.md 新格式）
+    - 推荐相关标签（符合 SKILL.md 新格式，不含场景标签）
     - 不直接修改文件，仅输出建议
+
+规则来源：note_rules.py（与 add_metadata.py 共用）
 """
 
 import sys
 import re
 from pathlib import Path
 from collections import Counter
+
+try:
+    from note_rules import infer_note_type, infer_category
+except ImportError:  # 从其他目录以绝对路径调用时
+    sys.path.insert(0, str(Path(__file__).parent))
+    from note_rules import infer_note_type, infer_category
 
 
 # 关键词映射表 - 符合 SKILL.md 新标签格式
@@ -95,29 +104,30 @@ KEYWORD_MAPPING = {
     'bash': (['Shell', 'Bash'], '编程/Shell'),
     'powershell': (['PowerShell', '编程'], '编程/PowerShell'),
 
-    # 领域/场景 - 直接使用中文标签
-    '故障排查': (['故障排查'], 'SRE'),
-    'troubleshooting': (['故障排查'], 'SRE'),
-    '问题': (['故障排查'], 'SRE'),
-    '排错': (['故障排查'], 'SRE'),
-    'sop': (['SOP', '标准流程'], '运维/SOP'),
-    'tutorial': (['教程'], '知识'),
-    '最佳实践': (['最佳实践'], '知识'),
-    '架构': (['架构设计'], '架构'),
-    'architecture': (['架构设计'], '架构'),
-    '部署': (['安装配置', '部署'], '运维'),
-    'deploy': (['安装配置', '部署'], '运维'),
-    '安装': (['安装配置'], '运维'),
-    '配置': (['配置'], '运维'),
-    '监控': (['监控'], '监控'),
-    '安全': (['安全'], '安全'),
-    'security': (['安全'], '安全'),
-    '备份': (['备份'], '运维'),
-    'backup': (['备份'], '运维'),
-    '优化': (['性能优化'], '性能'),
-    'performance': (['性能优化'], '性能'),
-    '网络': (['网络配置'], '网络'),
-    'network': (['网络配置'], '网络'),
+    # 领域关键词。只产出标签，不产出 category（category 由技术栈决定）。
+    # 「安装配置/故障排查/最佳实践」这类场景词已由 note_type 表达，不再作为标签推荐。
+    '故障排查': ([], None),
+    'troubleshooting': ([], None),
+    '问题': ([], None),
+    '排错': ([], None),
+    'sop': ([], None),
+    'tutorial': ([], None),
+    '最佳实践': ([], None),
+    '架构': (['架构设计'], None),
+    'architecture': (['架构设计'], None),
+    '部署': ([], None),
+    'deploy': ([], None),
+    '安装': ([], None),
+    '配置': ([], None),
+    '监控': (['监控'], None),
+    '安全': (['安全'], None),
+    'security': (['安全'], None),
+    '备份': (['备份'], None),
+    'backup': (['备份'], None),
+    '优化': (['性能优化'], None),
+    'performance': (['性能优化'], None),
+    '网络': (['网络配置'], None),
+    'network': (['网络配置'], None),
 
     # Linux/系统
     'linux': (['Linux'], 'SRE/Linux'),
@@ -168,7 +178,8 @@ def extract_keywords(content):
 
 
 def suggest_metadata(content, filepath):
-    """根据内容建议元数据"""
+    """根据内容建议元数据，返回 (note_type, tags, category)。note_type 推不出为 None。"""
+    note_type = infer_note_type(filepath, content)
     word_freq, chinese_freq = extract_keywords(content)
     suggested_tags = []
     suggested_category = None
@@ -203,10 +214,9 @@ def suggest_metadata(content, filepath):
             if not suggested_category and cat:
                 suggested_category = cat
 
-    # 如果没有找到分类，使用文件名推断
+    # 如果没有找到分类，用文件名兜底
     if not suggested_category:
-        category = infer_category_from_filename(filepath)
-        suggested_category = category
+        suggested_category = infer_category(filename)
 
     # 去重并限制数量
     seen = set()
@@ -216,41 +226,7 @@ def suggest_metadata(content, filepath):
             seen.add(tag)
             unique_tags.append(tag)
 
-    return unique_tags[:8], suggested_category
-
-
-def infer_category_from_filename(filepath):
-    """从文件名推断分类"""
-    filename = Path(filepath).stem.lower()
-
-    # 常见分类模式
-    patterns = {
-        'k8s': '云原生/K8S',
-        'kubernetes': '云原生/K8S',
-        'docker': '云原生/Docker',
-        'linux': 'SRE/Linux',
-        'jenkins': 'CI-CD/Jenkins',
-        'gitlab': 'CI-CD/GitLab',
-        'mysql': '数据库/MySQL',
-        'oracle': '数据库/Oracle',
-        'redis': '数据库/Redis',
-        'mongodb': '数据库/MongoDB',
-        'nginx': '中间件/Nginx',
-        'elk': '监控/ELK',
-        'prometheus': '监控/Prometheus',
-        'grafana': '监控/Grafana',
-        'python': '编程/Python',
-        'java': '编程/Java',
-        'shell': '编程/Shell',
-        '故障': 'SRE/故障排查',
-        '排错': 'SRE/故障排查',
-    }
-
-    for pattern, cat in patterns.items():
-        if pattern in filename:
-            return cat
-
-    return '未分类'
+    return note_type, unique_tags[:8], suggested_category
 
 
 def main():
@@ -268,11 +244,14 @@ def main():
         with open(filepath, 'r', encoding='utf-8') as f:
             content = f.read()
 
-        tags, category = suggest_metadata(content, filepath)
+        note_type, tags, category = suggest_metadata(content, filepath)
 
         print("=" * 60)
         print(f"[FILE] {filepath.name}")
         print("=" * 60)
+        print()
+        print("建议文档类型 (note_type):")
+        print(f"  {note_type or '（未推断出，请从 SKILL.md「文档类型」中手选）'}")
         print()
         print("建议分类 (category):")
         print(f"  {category or '未分类'}")
@@ -286,6 +265,8 @@ def main():
         print()
         print("建议的元数据:")
         print("---")
+        if note_type:
+            print(f"note_type: {note_type}")
         print("tags:")
         for tag in tags[:8]:
             print(f"  - {tag}")
@@ -293,9 +274,9 @@ def main():
         print("---")
         print()
         print("[TIP]")
+        print("  - note_type 决定精简时哪些字段不能删，必填")
+        print("  - tags 只放技术栈/组件/具体问题，场景由 note_type 表达")
         print("  - 标签数量建议 3-7 个")
-        print("  - 可以根据笔记内容调整建议的标签")
-        print("  - 考虑添加 difficulty、importance、status 等可选字段")
 
     except Exception as e:
         print(f"[FAIL] 错误: {e}")

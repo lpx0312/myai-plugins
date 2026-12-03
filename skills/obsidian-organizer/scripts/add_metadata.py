@@ -7,10 +7,13 @@
 
 功能：
     - 为没有元数据的笔记添加 frontmatter
+    - 推断并写入 note_type（推不出的在末尾汇总提示手动补）
     - 自动添加 created 和 updated 时间戳
     - 根据文件名和目录推断标签和分类
     - 提取并迁移旧格式 #标签 到 frontmatter
     - 保留已有的元数据
+
+规则来源：note_rules.py（与 categorize_note.py 共用）
 """
 
 import os
@@ -18,6 +21,12 @@ import sys
 from datetime import datetime
 from pathlib import Path
 import re
+
+try:
+    from note_rules import infer_note_type, infer_category, NOTE_TYPES, strip_scene_tags
+except ImportError:  # 从其他目录以绝对路径调用时
+    sys.path.insert(0, str(Path(__file__).parent))
+    from note_rules import infer_note_type, infer_category, NOTE_TYPES, strip_scene_tags
 
 
 def extract_old_tags(body):
@@ -64,6 +73,7 @@ def extract_metadata(content):
 def parse_existing_meta(frontmatter):
     """解析现有的 frontmatter，提取各字段"""
     result = {
+        'note_type': None,
         'created': None,
         'updated': None,
         'tags': [],
@@ -87,7 +97,9 @@ def parse_existing_meta(frontmatter):
                 current_key = key_match.group(1)
                 value = key_match.group(2).strip()
 
-                if current_key == 'created':
+                if current_key == 'note_type':
+                    result['note_type'] = value or None
+                elif current_key == 'created':
                     result['created'] = value
                 elif current_key == 'updated':
                     result['updated'] = value
@@ -100,11 +112,17 @@ def parse_existing_meta(frontmatter):
                     result['other'].append(line.strip())
                 continue
 
-        # 检查是否是列表项（标签）
+        # 列表项
         if line.strip().startswith('-'):
-            tag_content = line.strip()[1:].strip()
-            if current_key == 'tags' and tag_content:
-                result['tags'].append(tag_content)
+            item = line.strip()
+            if current_key == 'tags':
+                tag_content = item[1:].strip()
+                if tag_content:
+                    result['tags'].append(tag_content)
+            elif current_key is not None:
+                # 保留 tags 以外的列表字段（如 sources），原样带回缩进
+                result['other'].append(f"  {item}")
+            continue
 
     return result
 
@@ -142,48 +160,17 @@ def extract_keywords_from_filename(filepath):
 
 
 def infer_category_from_path(filepath):
-    """从文件路径推断分类"""
-    path = Path(filepath)
-    parts = path.parts
-
-    # 常见分类关键词
-    category_keywords = {
-        'k8s': '云原生/K8S',
-        'kubernetes': '云原生/K8S',
-        'docker': '云原生/Docker',
-        '容器': '云原生/容器',
-        'linux': 'SRE/Linux',
-        'sre': 'SRE',
-        'devops': 'SRE/DevOps',
-        'jenkins': 'CI-CD/Jenkins',
-        'gitlab': 'CI-CD/GitLab',
-        'mysql': '数据库/MySQL',
-        'oracle': '数据库/Oracle',
-        'redis': '数据库/Redis',
-        'mongodb': '数据库/MongoDB',
-        'nginx': '中间件/Nginx',
-        'elk': '监控/ELK',
-        'prometheus': '监控/Prometheus',
-        'grafana': '监控/Grafana',
-        'python': '编程/Python',
-        'java': '编程/Java',
-        'shell': '编程/Shell',
-        'bash': '编程/Shell',
-    }
-
-    category = '未分类'
-    path_str = str(filepath).lower()
-
-    for keyword, cat in category_keywords.items():
-        if keyword in path_str:
-            category = cat
-            break
-
-    return category
+    """从文件路径（含目录）推断分类，规则见 note_rules.CATEGORY_KEYWORDS"""
+    return infer_category(str(filepath))
 
 
-def create_frontmatter(existing_meta, filepath, old_tags=None):
-    """创建或更新 frontmatter"""
+def create_frontmatter(existing_meta, filepath, old_tags=None, body=''):
+    """
+    创建或更新 frontmatter。
+    字段顺序与 SKILL.md 一致：note_type → created → updated → tags → category → 其他。
+    note_type 推不出时留空，由 process_file 汇总提示。
+    返回 (frontmatter字符串, note_type是否已确定)
+    """
     now = datetime.now().strftime('%Y-%m-%d')
     old_tags = old_tags or []
 
@@ -198,6 +185,12 @@ def create_frontmatter(existing_meta, filepath, old_tags=None):
         if not parsed['created']:
             parsed['created'] = now
 
+        # 如果没有 note_type，推断
+        note_type_resolved = parsed['note_type'] is not None
+        if not note_type_resolved:
+            parsed['note_type'] = infer_note_type(filepath, body)
+            note_type_resolved = parsed['note_type'] is not None
+
         # 合并旧格式标签（去重）
         existing_tags = set(parsed['tags'])
         for tag in old_tags:
@@ -207,6 +200,8 @@ def create_frontmatter(existing_meta, filepath, old_tags=None):
         # 重建 frontmatter
         lines = ['---']
 
+        if parsed['note_type']:
+            lines.append(f"note_type: {parsed['note_type']}")
         if parsed['created']:
             lines.append(f"created: {parsed['created']}")
         if parsed['updated']:
@@ -226,16 +221,21 @@ def create_frontmatter(existing_meta, filepath, old_tags=None):
 
         lines.append('---')
 
-        return '\n'.join(lines)
+        return '\n'.join(lines), note_type_resolved
 
     # 创建新的元数据
-    file_tags = extract_keywords_from_filename(filepath)
+    file_tags = strip_scene_tags(extract_keywords_from_filename(filepath))
     category = infer_category_from_path(filepath)
+    note_type = infer_note_type(filepath, body)
+    note_type_resolved = note_type is not None
 
     # 合并旧格式标签
     all_tags = list(set(file_tags + old_tags))
 
     meta_lines = ['---']
+
+    if note_type:
+        meta_lines.append(f"note_type: {note_type}")
     meta_lines.append(f"created: {now}")
     meta_lines.append(f"updated: {now}")
 
@@ -247,7 +247,7 @@ def create_frontmatter(existing_meta, filepath, old_tags=None):
     meta_lines.append(f"category: {category}")
     meta_lines.append('---')
 
-    return '\n'.join(meta_lines)
+    return '\n'.join(meta_lines), note_type_resolved
 
 
 def remove_old_tags_from_body(body, old_tags):
@@ -278,45 +278,37 @@ def remove_old_tags_from_body(body, old_tags):
 
 
 def process_file(filepath):
-    """处理单个文件"""
+    """
+    处理单个文件。
+    返回 'ok' / 'no-type'（成功但 note_type 未定）/ 'fail'
+    """
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
             content = f.read()
 
         existing_meta, body = extract_metadata(content)
 
-        # 如果没有 frontmatter，添加新的
-        if not existing_meta:
-            # 提取旧格式标签
-            old_tags = extract_old_tags(body)
+        # 提取并删除正文中的旧格式标签（有无 frontmatter 都做）
+        old_tags = extract_old_tags(body)
+        if old_tags:
+            body = remove_old_tags_from_body(body, old_tags)
 
-            # 从正文中删除旧标签行
-            if old_tags:
-                body = remove_old_tags_from_body(body, old_tags)
-
-            new_meta = create_frontmatter(None, filepath, old_tags)
-            new_content = new_meta + '\n\n' + body
-        else:
-            # 已有 frontmatter，只更新 updated
-            # 提取旧格式标签（虽然不太可能有，但要保持一致）
-            old_tags = extract_old_tags(body)
-
-            # 如果正文中有旧标签，删除它们
-            if old_tags:
-                body = remove_old_tags_from_body(body, old_tags)
-
-            new_meta = create_frontmatter(existing_meta, filepath, old_tags)
-            new_content = new_meta + '\n\n' + body
+        new_meta, note_type_resolved = create_frontmatter(existing_meta, filepath, old_tags, body)
+        new_content = new_meta + '\n\n' + body
 
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(new_content)
 
-        print(f"[OK] {filepath.name}")
-        return True
+        if note_type_resolved:
+            print(f"[OK] {filepath.name}")
+            return 'ok'
+
+        print(f"[OK?] {filepath.name}  — note_type 未推断出，请手动补")
+        return 'no-type'
 
     except Exception as e:
         print(f"[FAIL] {filepath}: {e}")
-        return False
+        return 'fail'
 
 
 def main():
@@ -333,27 +325,42 @@ def main():
     if target.is_file():
         # 单个文件
         if target.suffix == '.md':
-            process_file(target)
+            result = process_file(target)
+            if result == 'no-type':
+                print(f"\n提示: {target.name} 的 note_type 留空，可选值见 SKILL.md「文档类型」")
         else:
             print(f"[FAIL] 非 markdown 文件: {target}")
-    else:
-        # 目录
-        md_files = list(target.rglob('*.md'))
+        return
 
-        if not md_files:
-            print(f"[FAIL] 未找到 markdown 文件: {target}")
-            sys.exit(1)
+    # 目录
+    md_files = list(target.rglob('*.md'))
 
-        print(f"找到 {len(md_files)} 个文件")
-        print("-" * 50)
+    if not md_files:
+        print(f"[FAIL] 未找到 markdown 文件: {target}")
+        sys.exit(1)
 
-        success_count = 0
-        for filepath in md_files:
-            if process_file(filepath):
-                success_count += 1
+    print(f"找到 {len(md_files)} 个文件")
+    print("-" * 50)
 
-        print("-" * 50)
-        print(f"成功处理 {success_count}/{len(md_files)} 个文件")
+    unresolved = []
+    success_count = 0
+    for filepath in md_files:
+        result = process_file(filepath)
+        if result == 'ok':
+            success_count += 1
+        elif result == 'no-type':
+            success_count += 1
+            unresolved.append(filepath)
+        # 'fail' 已在 process_file 内打印
+
+    print("-" * 50)
+    print(f"成功处理 {success_count}/{len(md_files)} 个文件")
+
+    if unresolved:
+        print(f"\n以下 {len(unresolved)} 个文件未能推断 note_type，已留空，请手动补：")
+        for f in unresolved:
+            print(f"  {f}")
+        print("可选值: " + " / ".join(NOTE_TYPES))
 
 
 if __name__ == '__main__':
