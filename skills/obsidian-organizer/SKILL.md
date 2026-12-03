@@ -37,7 +37,10 @@ search 定位 → read 读取 → 判定 note_type → categorize_note 取建议
 3. **判定 note_type** → 按内容判定（见「文档类型」），不只看文件名
 4. **取建议** → `python scripts/categorize_note.py <文件>`，拿 tags / category 建议
 5. **补元数据** → `obsidian-cli property:set` 写 note_type、tags、category
-6. **精简正文** → 对照「必留字段」，只删「可以删」列的措辞
+6. **精简正文**（三遍，顺序固定）
+   - 6a **结构去重** → `python scripts/find_duplicates.py <文件>`：按报告把重复的数字 / 代码块 / 章节合并到一处，其他位置改写「见 X 节」
+   - 6b **边缘裁剪** → 对照「必留字段」，超出 note_type 范围的内容删除、降为链接或移入附录
+   - 6c **措辞压缩** → `python scripts/ste-lint-zh.py --disable semicolon <文件>`：硬违规清零，再过下方措辞规则
 7. **建立关联** → 添加 wikilink，**添加前必须验证目标存在**
 8. **写回** → 正文用 Edit；元数据单篇 `property:set`，批量 `scripts/add_metadata.py`
 9. **过检查清单**
@@ -88,6 +91,7 @@ troubleshooting 的**排除路径**不能删：查过但没命中的假设决定
 - 删甩责与空泛：可能需要根据实际情况/至关重要/具有重要意义
 - 删无出处引用：研究表明/根据最佳实践（没有来源就删）
 - 合并同义重复：换句话说/也就是说/同一句换个说法
+- 同一概念全篇一个名字：用户/客户、删除/移除 混用算冗余（ste-lint-zh 的 synonym-rotation 规则检出）
 - 删总结印章：总而言之/一句话总结——直接给结论
 - 不复述问题，不写结尾推销（如果你需要我可以…）
 - 句式：`首先/其次/最后` → 直接分点；`由于…因此` → `A → B`；`不是 X 而是 Y` → 直接说 Y
@@ -138,10 +142,14 @@ obsidian search query="笔记关键词" limit=10
 |---|---|---|
 | `scripts/categorize_note.py <文件>` | 推断 note_type，建议 tags / category（不改文件） | 流程第 4 步 |
 | `scripts/add_metadata.py <目录或文件>` | 批量补 frontmatter（含 note_type）、迁移旧 `#标签`、保留 sources 等已有字段 | 旧笔记批量整理 |
+| `scripts/find_duplicates.py <文件...>` | 结构级重复：数字多处出现、相似代码块、章节重叠（只报告，`--json` 结构化） | 流程 6a |
+| `scripts/ste-lint-zh.py --disable semicolon <文件>` | 句子级措辞：套话、名词化、长句、同义轮换（vendor 自 [asd-ste100-skill-zh](https://github.com/lemonhall/asd-ste100-skill-zh)，MIT，许可见 `scripts/vendor/`） | 流程 6c |
 | `scripts/update_timestamps.py <目录或文件>` | 批量更新 `updated` 字段 | 整理完成后 |
 | `scripts/note_rules.py` | 共享规则：note_type 关键词、category 映射 | 改推断规则只改这里 |
 
 note_type 按文件名优先、H1-H3 标题次之推断；推不出时 `add_metadata` 留空并在末尾列出，由 AI 手动补。
+
+两个 linter 都只报告不改动。ste-lint-zh 对表格行不友好（单元格用分号是常规写法），所以默认禁用 `semicolon`；`passive-voice` / `vague-word` 是建议级，不阻塞。find_duplicates 报的「同值不同字段」（limit 与 memsw.limit 恰好相等）不是重复，需人工判断。
 
 ---
 
@@ -150,7 +158,7 @@ note_type 按文件名优先、H1-H3 标题次之推断；推不出时 `add_meta
 - [ ] 1. 判定 `note_type`，套对应模板
 - [ ] 2. `obsidian-cli search` 定位笔记
 - [ ] 3. `obsidian-cli read` 读取内容
-- [ ] 4. 对照「必留字段」，只删「可以删」列的措辞
+- [ ] 4. 精简三遍已做：find_duplicates 无未处理重复、必留字段外的内容已裁、ste-lint-zh 硬违规为 0
 - [ ] 5. 迁移旧格式 `#标签` 到 frontmatter
 - [ ] 6. `property:set` 写 note_type、tags、category
 - [ ] 7. H2 标题加 emoji 前缀（`## 🧩 一、概念`），H1 可加状态 emoji
