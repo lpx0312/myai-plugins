@@ -86,6 +86,15 @@
       ]
     },
     {
+      "name": "note-simplifier",
+      "description": "笔记精简器：事实清单→跨笔记查重→四类砍法→零丢失校验→前后对比",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/note-simplifier"
+      ]
+    },
+    {
       "name": "software-release-downloader",
       "description": "软件发布版本下载器",
       "source": "./",

@@ -34,7 +34,7 @@ TABLE_ROW_RE = re.compile(r'^\s*\|')
 NUMBER_RE = re.compile(
     r'(?<![\w.])'
     r'(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)'
-    r'(\s?(?:KiB|MiB|GiB|TiB|KB|MB|GB|TB|ms|s|%|秒|分钟|小时|天|次|个|条|台|核|字节))?'
+    r'(\s?(?:KiB|MiB|GiB|TiB|KB|MB|GB|TB|Ki|Mi|Gi|Ti|ms|s|%|秒|分钟|小时|天|次|个|条|台|核|字节))?'
 )
 TERM_RE = re.compile(r'`([^`\n]+)`')
 SKIP_SECTIONS = ('相关笔记', '参考资源')
